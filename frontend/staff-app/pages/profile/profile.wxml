@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="card profile-card">
+    <view class="avatar">{{profile.name ? profile.name.slice(0, 1) : '?'}}</view>
+    <view class="profile-meta">
+      <text class="name">{{profile.name || '-'}}</text>
+      <text class="muted role-text">角色：{{roleText}}</text>
+      <text class="muted mobile-text">手机号：{{profile.mobile || '-'}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">快捷操作</view>
+    <view class="link-item" bindtap="goInspection">
+      <text>考勤打卡</text>
+      <text class="muted">></text>
+    </view>
+    <view class="link-item" bindtap="goLeave">
+      <text>请假申请</text>
+      <text class="muted">></text>
+    </view>
+    <view class="link-item" bindtap="goMessages">
+      <view class="message-link">
+        <text>消息通知</text>
+        <view wx:if="{{unreadCount > 0}}" class="dot"></view>
+      </view>
+      <text class="muted">></text>
+    </view>
+    <view class="link-item" bindtap="goChangePassword">
+      <text>修改密码</text>
+      <text class="muted">></text>
+    </view>
+  </view>
+
+  <view class="card">
+    <button class="ghost-btn" bindtap="logout">退出登录</button>
+  </view>
+</view>

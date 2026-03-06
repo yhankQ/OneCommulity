@@ -1,0 +1,143 @@
+<view class="container">
+  <block wx:if="{{loading}}">
+    <view class="card">
+      <text class="muted">加载中...</text>
+    </view>
+  </block>
+
+  <block wx:elif="{{!detail}}">
+    <view class="card">
+      <empty-state title="工单不存在" description="请返回列表重新选择" />
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card">
+      <view class="head-line">
+        <text class="code">{{detail.code}}</text>
+        <text class="status">{{detail.statusText || detail.status}}</text>
+      </view>
+      <view class="line"><text class="muted">类型：</text><text>{{detail.categoryText || detail.category}}</text></view>
+      <view class="line"><text class="muted">位置：</text><text>{{detail.locationText || '-'}}</text></view>
+      <view class="line"><text class="muted">描述：</text><text>{{detail.contentText || '-'}}</text></view>
+      <view class="line"><text class="muted">提交时间：</text><text>{{detail.createdAt}}</text></view>
+      <view class="image-list" wx:if="{{detail.images && detail.images.length}}">
+        <block wx:for="{{detail.images}}" wx:key="*this">
+          <image class="image-item" mode="aspectFill" src="{{item}}" data-index="{{index}}" bindtap="previewImage" />
+        </block>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{detail.status === 'COMPLETED' || evaluation}}">
+      <view class="section-title">服务评价</view>
+      <block wx:if="{{evaluation && !showEvalForm}}">
+        <view class="line"><text class="muted">评分：</text><text>{{evaluation.star}} 星</text></view>
+        <view class="line" wx:if="{{evaluation.tags && evaluation.tags.length}}">
+          <text class="muted">标签：</text>
+          <view class="tag-wrap">
+            <block wx:for="{{evaluation.tags}}" wx:key="id">
+              <text class="tag-item">{{item.tagName}}</text>
+            </block>
+          </view>
+        </view>
+        <view class="line"><text class="muted">评价：</text><text>{{evaluation.commentText || '-'}}</text></view>
+        <button class="ghost-btn" wx:if="{{evaluation.canEdit}}" bindtap="startEditEvaluation">修改评价</button>
+      </block>
+
+      <block wx:if="{{showEvalForm}}">
+        <view class="line">
+          <text class="muted">评分：</text>
+          <view class="stars">
+            <block wx:for="{{[1,2,3,4,5]}}" wx:key="*this">
+              <text class="star {{evalStar >= item ? 'active-star' : ''}}" data-star="{{item}}" bindtap="selectStar">★</text>
+            </block>
+          </view>
+        </view>
+        <view class="line" wx:if="{{evalTags.length}}">
+          <text class="muted">标签：</text>
+          <view class="tag-wrap">
+            <block wx:for="{{evalTags}}" wx:key="id">
+              <text class="tag-item {{item.selected ? 'tag-selected' : ''}}" data-id="{{item.id}}" bindtap="toggleTag">{{item.tagName}}</text>
+            </block>
+          </view>
+        </view>
+        <textarea class="textarea" placeholder="请输入评价内容（可选）" maxlength="300" value="{{evalComment}}" bindinput="onCommentInput" />
+        <button class="primary-btn" loading="{{evalSubmitting}}" bindtap="submitEvaluation">提交评价</button>
+      </block>
+    </view>
+
+    <view class="card">
+      <view class="section-title">在线沟通</view>
+      <scroll-view class="im-scroll" scroll-y scroll-into-view="{{imLastAnchor}}">
+        <block wx:if="{{imMessages.length}}">
+          <block wx:for="{{imMessages}}" wx:key="id">
+            <view id="msg-{{item.id}}" class="im-item {{item.mine ? 'mine' : 'other'}}">
+              <view class="im-bubble">
+                <text class="im-sender">{{item.senderName}}</text>
+                <image
+                  wx:if="{{item.msgType === 'IMAGE' && item.imageUrl}}"
+                  class="im-image"
+                  mode="aspectFill"
+                  src="{{item.imageUrl}}"
+                  data-id="{{item.id}}"
+                  bindtap="previewImMessageImage"
+                />
+                <text wx:else class="im-content">{{item.content}}</text>
+                <text class="im-time">{{item.createdAt}}</text>
+              </view>
+            </view>
+          </block>
+        </block>
+        <view wx:else class="muted">暂无在线沟通消息</view>
+      </scroll-view>
+      <view class="im-input-row">
+        <input
+          class="im-input"
+          placeholder="{{detail.status==='COMPLETED' || detail.status==='CLOSED' ? '工单已完工，不能继续在线沟通' : '输入消息内容'}}"
+          value="{{imInput}}"
+          disabled="{{detail.status==='COMPLETED' || detail.status==='CLOSED'}}"
+          bindinput="onImInput"
+          confirm-type="send"
+          bindconfirm="onImSend"
+        />
+        <view class="im-action-row">
+          <button class="im-image-btn" disabled="{{detail.status==='COMPLETED' || detail.status==='CLOSED'}}" bindtap="onImSendImage">发图</button>
+          <button class="im-send-btn" loading="{{imSending}}" disabled="{{detail.status==='COMPLETED' || detail.status==='CLOSED'}}" bindtap="onImSend">发送</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">时间线</view>
+      <block wx:for="{{timeline}}" wx:key="id">
+        <view class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-main">
+            <view class="timeline-head">
+              <text class="timeline-action">{{item.actionText || item.actionType || item.action}}</text>
+              <text class="timeline-time">{{item.createdAt}}</text>
+            </view>
+            <text class="timeline-meta">处理人：{{item.operatorText || '-'}}</text>
+            <text class="timeline-meta" wx:if="{{item.assigneeText}}">分派给：{{item.assigneeText}}</text>
+            <text class="timeline-desc">{{item.description || item.contentText || '-'}}</text>
+            <view class="timeline-media" wx:if="{{item.mediaItems && item.mediaItems.length}}">
+              <block wx:for="{{item.mediaItems}}" wx:key="url" wx:for-item="media">
+                <image
+                  wx:if="{{media.isImage}}"
+                  class="timeline-media-image"
+                  mode="aspectFill"
+                  src="{{media.url}}"
+                  data-url="{{media.url}}"
+                  data-urls="{{item.imageUrlsText || ''}}"
+                  bindtap="previewTimelineImage"
+                />
+                <text wx:else class="timeline-file-link" data-url="{{media.url}}" bindtap="downloadTimelineFile">{{media.name || '附件下载'}}</text>
+              </block>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:if="{{!timeline.length}}" class="muted">暂无处理记录</view>
+    </view>
+  </block>
+</view>

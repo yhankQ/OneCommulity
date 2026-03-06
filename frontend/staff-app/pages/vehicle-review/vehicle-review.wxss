@@ -1,0 +1,10 @@
+@import "../../styles/redesign.wxss";
+
+.vehicle-item,.alert-item { border-top:1rpx solid #e8edf5; padding: 14rpx 0; }
+.head { display:flex; justify-content:space-between; align-items:center; }
+.plate { font-size:32rpx; font-weight:700; color:#182a4f; }
+.actions { margin-top: 10rpx; display:flex; gap: 10rpx; }
+.mini-btn { margin:0; background:#f2f7ff; color:#1f5bb6; border:1rpx solid #d7e2f2; border-radius:999rpx; }
+.mini-btn.danger { background:#fff2f0; color:#b14a40; border-color:#efc2bb; }
+.alert-item { display:flex; justify-content:space-between; align-items:center; gap:10rpx; }
+

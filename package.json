@@ -1,0 +1,25 @@
+{
+  "name": "onecommunity-frontend-contract",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "admin-web:dev": "vite frontend/admin-web --host 0.0.0.0 --port 5173",
+    "admin-web:build": "vite build frontend/admin-web --outDir dist/admin-web --base ./",
+    "format": "prettier --write .",
+    "format-check": "prettier --check .",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "antd": "5.28.0",
+    "quill": "^2.0.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "@types/react-dom": "19.1.9",
+    "prettier": "3.5.3",
+    "typescript": "5.8.2",
+    "vite": "6.2.6"
+  }
+}

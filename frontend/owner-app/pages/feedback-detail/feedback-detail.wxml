@@ -1,0 +1,43 @@
+<view class="container" wx:if="{{detail}}">
+  <view class="card">
+    <text class="title">{{detail.title}}</text>
+    <text class="meta">单号：{{detail.feedbackNo}}</text>
+    <text class="meta">状态：{{detail.statusText}} · 类型：{{detail.typeText}} · 紧急度：{{detail.urgencyText}}</text>
+    <text class="content">{{detail.contentText}}</text>
+    <text class="meta">位置：{{detail.locationText || '-'}}</text>
+    <button class="warn-btn" bindtap="onUrge">催办</button>
+  </view>
+
+  <view class="card">
+    <text class="section-title">处理时间线</text>
+    <block wx:for="{{detail.progressList}}" wx:key="id">
+      <view class="timeline-item">
+        <view class="timeline-dot"></view>
+        <view class="timeline-main">
+          <view class="timeline-head">
+            <text class="timeline-action">{{item.actionText}}</text>
+            <text class="timeline-time">{{item.createdAt}}</text>
+          </view>
+          <text class="timeline-operator">处理人：{{item.operatorName || item.operator || '-'}}</text>
+          <text class="timeline-content">{{item.contentText || '-'}}</text>
+        </view>
+      </view>
+    </block>
+    <text wx:if="{{!detail.progressList || !detail.progressList.length}}" class="meta">暂无处理记录</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">追加说明</text>
+    <textarea class="textarea" placeholder="补充说明新的情况..." value="{{commentText}}" bindinput="onCommentInput" />
+    <button bindtap="onCommentSubmit">提交补充</button>
+  </view>
+
+  <view class="card" wx:if="{{detail.statusCode==='REPLIED' || detail.statusCode==='CLOSED'}}">
+    <text class="section-title">满意度评价</text>
+    <picker mode="selector" range="{{[1,2,3,4,5]}}" bindchange="onStarChange">
+      <view class="field">评分：{{evaluateStar}} 星</view>
+    </picker>
+    <textarea class="textarea" placeholder="评价内容（可选）" value="{{evaluateText}}" bindinput="onEvaluateInput" />
+    <button class="primary-btn" bindtap="onEvaluateSubmit">提交评价</button>
+  </view>
+</view>

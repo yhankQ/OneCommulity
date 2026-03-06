@@ -1,0 +1,97 @@
+<view class="container">
+  <view class="card top-card">
+    <view class="top-main">
+      <text class="top-title">我的车辆</text>
+      <text class="top-sub">管理车牌信息、查看停车缴费</text>
+    </view>
+    <button class="primary-btn add-btn" bindtap="openCreate">新增车辆</button>
+  </view>
+
+  <view class="card stats-card">
+    <view class="stat-item">
+      <text class="stat-value">{{vehicles.length}}</text>
+      <text class="muted">已登记车辆</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{pendingCount}}</text>
+      <text class="muted">待审核</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{approvedCount}}</text>
+      <text class="muted">已通过</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">已绑定车位</view>
+    <block wx:if="{{spaces.length}}">
+      <block wx:for="{{spaces}}" wx:key="id">
+        <view class="space-item">
+          <text class="space-code">{{item.spaceCode || ('#' + item.id)}}</text>
+          <text class="muted">状态：{{item.statusText || '-'}} · 到期：{{item.expireAtText || '-'}}</text>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">暂无已绑定车位。</view>
+  </view>
+
+  <view class="card" wx:if="{{editorVisible}}">
+    <view class="section-title">{{form.id ? '编辑车辆' : '新增车辆'}}</view>
+    <input class="input input-plate" placeholder="车牌号（示例：粤B12345D）" value="{{form.plateNo}}" data-field="plateNo" maxlength="8" bindinput="onFieldInput" bindblur="onPlateBlur" />
+    <input class="input" placeholder="品牌（可选）" value="{{form.brand}}" data-field="brand" bindinput="onFieldInput" />
+    <input class="input" placeholder="型号（可选）" value="{{form.model}}" data-field="model" bindinput="onFieldInput" />
+    <input class="input" placeholder="颜色（可选）" value="{{form.color}}" data-field="color" bindinput="onFieldInput" />
+    <input class="input" placeholder="房号（如 1栋2单元-1802）" value="{{form.houseNo}}" data-field="houseNo" bindinput="onFieldInput" />
+
+    <view class="photo-wrap">
+      <image wx:if="{{form.photoUrl}}" class="photo-preview" mode="aspectFill" src="{{form.photoUrl}}" />
+      <view wx:else class="photo-placeholder">请上传车辆图片</view>
+      <button class="mini-btn" loading="{{uploadingPhoto}}" bindtap="choosePhoto">上传图片</button>
+    </view>
+
+    <view class="editor-actions">
+      <button class="ghost-btn" bindtap="closeEditor">取消</button>
+      <button class="primary-btn" loading="{{saving}}" bindtap="submitVehicle">保存</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">车辆列表</view>
+    <block wx:if="{{vehicles.length}}">
+      <block wx:for="{{vehicles}}" wx:key="id">
+        <view class="vehicle-item">
+          <view class="vehicle-head">
+            <text class="plate">{{item.plateNo}}</text>
+            <text class="status status-{{item.status}}">{{statusTextMap[item.status] || item.status}}</text>
+          </view>
+          <text class="muted">{{item.brand || '-'}} {{item.model || ''}} {{item.color || ''}}</text>
+          <text class="muted">房号：{{item.houseNo || '-'}}</text>
+          <text class="muted">绑定车位：{{item.boundSpaceCode || '未绑定'}}</text>
+          <view class="vehicle-actions">
+            <button class="mini-btn" size="mini" data-id="{{item.id}}" bindtap="openEdit">编辑</button>
+            <button class="mini-btn" size="mini" data-id="{{item.id}}" bindtap="unbind">解绑</button>
+            <button class="mini-btn warn-btn" size="mini" data-id="{{item.id}}" bindtap="remove">删除</button>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">暂无车辆，点击上方“新增车辆”开始登记。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">停车费订单</view>
+    <block wx:if="{{feeOrders.length}}">
+      <block wx:for="{{feeOrders}}" wx:key="id">
+        <view class="fee-item">
+          <view>
+            <text class="fee-title">{{item.orderNo}}</text>
+            <text class="muted">类型：{{item.orderType}} | 金额：¥{{item.amount}}</text>
+          </view>
+          <button wx:if="{{item.status !== 'PAID'}}" class="mini-btn" size="mini" data-id="{{item.id}}" bindtap="payOrder">去缴费</button>
+          <text wx:else class="status status-APPROVED">已支付</text>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">暂无停车费订单。</view>
+  </view>
+</view>

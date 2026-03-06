@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="card form-card">
+    <picker mode="selector" range="{{typeOptions}}" range-key="label" bindchange="onPick" data-field="typeCode">
+      <view class="field">类型：{{typeLabel}}</view>
+    </picker>
+    <picker mode="selector" range="{{currentSubTypeOptions}}" range-key="label" bindchange="onPick" data-field="subTypeCode">
+      <view class="field">子分类：{{subTypeLabel}}</view>
+    </picker>
+
+    <input class="input" placeholder="标题（简要描述）" value="{{form.title}}" data-field="title" bindinput="onInput" />
+    <textarea class="textarea" placeholder="详细描述问题现象、时间和影响范围" value="{{form.contentText}}" data-field="contentText" bindinput="onInput" />
+    <input class="input" placeholder="地点（楼栋/单元/房号/公共区域）" value="{{form.locationText}}" data-field="locationText" bindinput="onInput" />
+
+    <picker mode="selector" range="{{expectedTimeOptions}}" range-key="label" bindchange="onPick" data-field="expectedTimeCode">
+      <view class="field">期望处理时效：{{expectedTimeLabel}}</view>
+    </picker>
+    <picker mode="selector" range="{{urgencyOptions}}" range-key="label" bindchange="onPick" data-field="urgencyCode">
+      <view class="field">紧急程度：{{urgencyLabel}}</view>
+    </picker>
+
+    <checkbox-group bindchange="onCheck" data-field="anonymousFlag">
+      <label class="check"><checkbox value="1" checked="{{form.anonymousFlag}}" />匿名提交</label>
+    </checkbox-group>
+    <checkbox-group bindchange="onCheck" data-field="confidentialFlag">
+      <label class="check"><checkbox value="1" checked="{{form.confidentialFlag}}" />保密提交人信息</label>
+    </checkbox-group>
+
+    <view class="media-title">图片/视频（最多 6 个）</view>
+    <view class="media-list">
+      <block wx:for="{{mediaUrls}}" wx:key="index">
+        <view class="media-item">
+          <text class="media-name">{{item}}</text>
+          <text class="remove" data-index="{{index}}" bindtap="removeMedia">删除</text>
+        </view>
+      </block>
+    </view>
+    <button bindtap="chooseMedia">选择附件</button>
+  </view>
+
+  <button class="primary-btn submit-btn" loading="{{submitting}}" bindtap="onSubmit">提交</button>
+</view>

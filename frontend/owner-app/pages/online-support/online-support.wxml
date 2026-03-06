@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="card hero support-hero">
+    <text class="hero-title">在线客服中心</text>
+    <view class="hero-metrics">
+      <view class="metric-card">
+        <text class="metric-label">未读会话消息</text>
+        <text class="metric-value">{{unreadTotal}}</text>
+      </view>
+      <text class="metric-tip">有新回复时会在此提醒，点击下方会话可直接进入工单沟通。</text>
+    </view>
+  </view>
+
+  <view class="card action-card">
+    <view class="section-title">服务入口</view>
+    <view class="action-grid">
+      <block wx:for="{{actions}}" wx:key="title">
+        <view class="action-tile tone-{{item.tone}}" data-action="{{item.action}}" data-path="{{item.path}}" data-phone="{{item.phone}}" bindtap="onActionTap">
+          <text class="tile-title">{{item.title}}</text>
+          <text class="tile-desc">{{item.description}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">会话通知</view>
+    <block wx:if="{{notifications.length}}">
+      <block wx:for="{{notifications}}" wx:key="sessionId">
+        <view class="notice-item" data-id="{{item.workOrderId}}" bindtap="onOpenWorkOrder">
+          <view class="notice-main">
+            <text class="notice-title">工单 #{{item.workOrderId || '-'}}</text>
+            <text class="notice-meta">会话ID：{{item.sessionId}} · 状态：{{item.sessionStatus}}</text>
+          </view>
+          <view class="badge">{{item.unreadCount}}</view>
+        </view>
+      </block>
+    </block>
+    <empty-state wx:else title="暂无会话通知" description="客服有新回复时会在这里提醒" />
+  </view>
+</view>

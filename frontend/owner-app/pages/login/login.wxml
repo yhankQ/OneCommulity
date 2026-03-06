@@ -1,0 +1,30 @@
+<view class="container login-page">
+  <view class="login-shell">
+    <view class="brand-block">
+      <text class="brand-title">OneCommunity</text>
+      <text class="brand-subtitle">业主服务平台</text>
+    </view>
+
+    <view class="card login-card">
+      <view class="title-wrap">
+        <text class="title">微信快捷登录</text>
+        <text class="subtitle">先完成微信授权，若首次登录再选择手机号完成绑定</text>
+      </view>
+
+      <button class="primary-btn login-btn" loading="{{loading}}" bindtap="wechatAuthorizeLogin">微信授权登录</button>
+
+      <view wx:if="{{bindRequired}}" class="bind-area">
+        <text class="bind-title">授权成功，请选择手机号进行绑定</text>
+
+        <picker wx:if="{{phoneOptions.length}}" mode="selector" range="{{phoneOptions}}" value="{{selectedPhoneIndex}}" bindchange="onPhonePickChange">
+          <view class="input">{{phoneOptions[selectedPhoneIndex] || '请选择手机号'}}</view>
+        </picker>
+
+        <button wx:if="{{phoneOptions.length}}" class="ghost-btn" bindtap="useSelectedPhone">使用选中手机号</button>
+
+        <input class="input" placeholder="请输入手机号" type="number" maxlength="11" bindinput="onMobileInput" value="{{mobile}}" />
+        <button class="primary-btn" loading="{{loading}}" bindtap="bindMobile">绑定并登录</button>
+      </view>
+    </view>
+  </view>
+</view>

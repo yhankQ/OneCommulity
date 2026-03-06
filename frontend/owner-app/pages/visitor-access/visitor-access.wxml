@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="card form-card">
+    <view class="section-title">访客车辆登记</view>
+    <view class="form-item">
+      <text class="label">访客车牌</text>
+      <input class="input" maxlength="10" placeholder="例如：粤B12345" value="{{form.plateNo}}" data-field="plateNo" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">有效时长</text>
+      <picker mode="selector" range="{{durationOptions}}" range-key="label" value="{{durationIndex}}" bindchange="onDurationChange">
+        <view class="picker-value">{{durationOptions[durationIndex].label}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">备注说明</text>
+      <textarea class="textarea" maxlength="100" placeholder="可填写来访目的、车位说明等" value="{{form.noteText}}" data-field="noteText" bindinput="onInput" />
+    </view>
+    <button class="primary-btn submit-btn" loading="{{submitting}}" bindtap="onSubmit">提交登记</button>
+  </view>
+
+  <view class="card">
+    <view class="section-title">{{showVisitorFallback ? '最近访客登记记录' : '最近停车记录'}}</view>
+    <view wx:if="{{showVisitorFallback}}" class="muted" style="margin-bottom: 8px;">当前暂无停车记录，已展示最近访客车辆登记信息</view>
+    <block wx:if="{{records.length}}">
+      <block wx:for="{{records}}" wx:key="id">
+        <view class="record-item">
+          <view class="record-head">
+            <text class="plate">{{item.plateNo}}</text>
+            <text class="status {{item.payStatus === 'PAID' ? 'paid' : 'unpaid'}}">{{item.sourceType === 'VISITOR' ? (item.statusText || '待审核') : (item.payStatus === 'PAID' ? '已支付' : '未支付')}}</text>
+          </view>
+          <text class="muted">车位：{{item.spaceCode}}</text>
+          <text class="muted">{{item.sourceType === 'VISITOR' ? '开始：' : '入场：'}}{{item.entryAtText}}</text>
+          <text class="muted">{{item.sourceType === 'VISITOR' ? '结束：' : '离场：'}}{{item.exitAtText}}</text>
+          <text class="muted" wx:if="{{item.sourceType !== 'VISITOR'}}">费用：¥{{item.feeAmountText}}</text>
+          <text class="muted" wx:if="{{item.sourceType === 'VISITOR' && item.noteText}}">备注：{{item.noteText}}</text>
+        </view>
+      </block>
+    </block>
+    <empty-state wx:else title="暂无记录" description="登记后可在此查看最近访客通行记录" />
+  </view>
+</view>

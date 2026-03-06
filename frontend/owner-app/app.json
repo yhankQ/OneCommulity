@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/notice/notice",
+    "pages/notice-detail/notice-detail",
+    "pages/workorder-submit/workorder-submit",
+    "pages/workorder-list/workorder-list",
+    "pages/workorder-detail/workorder-detail",
+    "pages/feedback-list/feedback-list",
+    "pages/feedback-submit/feedback-submit",
+    "pages/feedback-detail/feedback-detail",
+    "pages/vehicle-center/vehicle-center",
+    "pages/visitor-access/visitor-access",
+    "pages/online-support/online-support",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "OneCommunity",
+    "navigationBarBackgroundColor": "#f4f8ff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f9fe",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#6d7b90",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "\u9996\u9875"
+      },
+      {
+        "pagePath": "pages/workorder-list/workorder-list",
+        "text": "\u5de5\u5355"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "\u6211\u7684"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

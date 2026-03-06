@@ -1,0 +1,9 @@
+{
+  "desc": "OneCommunity site map",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

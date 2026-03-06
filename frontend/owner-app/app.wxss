@@ -1,0 +1,46 @@
+page {
+  background:
+    radial-gradient(circle at 12% -8%, rgba(22, 119, 255, 0.16) 0, rgba(22, 119, 255, 0) 44%),
+    radial-gradient(circle at 88% 10%, rgba(89, 168, 255, 0.14) 0, rgba(89, 168, 255, 0) 42%),
+    linear-gradient(165deg, #f4f7fc 0%, #f6f9fe 52%, #fbfdff 100%);
+  color: #1c1f23;
+  min-height: 100%;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+.container {
+  padding: 26rpx;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24rpx;
+  border: 1rpx solid #e3e9f4;
+  box-shadow: 0 12rpx 30rpx rgba(15, 23, 42, 0.08);
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+  color: #182a4f;
+}
+
+.muted {
+  color: #6d7b90;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #1677ff, #0f5fd7);
+  color: #ffffff;
+  border-radius: 999rpx;
+  border: none;
+}
+
+.ghost-btn {
+  background: #f6f9ff;
+  color: #1f5bb6;
+  border-radius: 999rpx;
+  border: 1rpx solid #d7e2f2;
+}

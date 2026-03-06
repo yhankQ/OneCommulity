@@ -1,0 +1,105 @@
+@import "../../styles/redesign.wxss";
+
+.title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1a2e54;
+  margin-bottom: 10rpx;
+}
+
+.meta {
+  display: block;
+  color: #6a7d98;
+  font-size: 24rpx;
+  margin-bottom: 6rpx;
+}
+
+.content {
+  display: block;
+  color: #273f68;
+  font-size: 28rpx;
+  line-height: 1.5;
+  margin: 14rpx 0;
+}
+
+.section-title {
+  color: #1f365f;
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 14rpx;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 14rpx;
+  padding: 12rpx 0;
+}
+
+.timeline-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-top: 8rpx;
+  background: #1677ff;
+  box-shadow: 0 0 0 6rpx rgba(22, 119, 255, 0.12);
+}
+
+.timeline-main {
+  flex: 1;
+  border-bottom: 1rpx solid #e8edf5;
+  padding-bottom: 12rpx;
+}
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 6rpx;
+}
+
+.timeline-action {
+  font-size: 26rpx;
+  color: #23467f;
+  font-weight: 600;
+}
+
+.timeline-time {
+  display: block;
+  font-size: 22rpx;
+  color: #7487a3;
+  margin: 4rpx 0;
+}
+
+.timeline-operator {
+  display: block;
+  color: #6c7e97;
+  font-size: 23rpx;
+  margin-bottom: 4rpx;
+}
+
+.timeline-content {
+  display: block;
+  font-size: 24rpx;
+  color: #4f657f;
+  line-height: 1.55;
+}
+
+.textarea {
+  border: 1rpx solid #dbe6f5;
+  border-radius: 12rpx;
+  min-height: 140rpx;
+  padding: 14rpx;
+  margin-bottom: 10rpx;
+}
+
+.field {
+  background: #f3f8ff;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 10rpx;
+}
+
+.warn-btn {
+  margin-top: 10rpx;
+}

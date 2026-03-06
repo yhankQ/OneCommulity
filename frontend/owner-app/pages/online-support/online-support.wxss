@@ -1,0 +1,136 @@
+@import "../../styles/redesign.wxss";
+
+.support-hero {
+  margin-bottom: 18rpx;
+}
+
+.hero-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 14rpx;
+}
+
+.hero-metrics {
+  display: grid;
+  gap: 12rpx;
+}
+
+.metric-card {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1rpx solid rgba(255, 255, 255, 0.28);
+  border-radius: 16rpx;
+  padding: 16rpx;
+}
+
+.metric-label {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.metric-value {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 46rpx;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.metric-tip {
+  font-size: 23rpx;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.action-card {
+  margin-bottom: 18rpx;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12rpx;
+}
+
+.action-tile {
+  border-radius: 16rpx;
+  padding: 18rpx;
+  border: 1rpx solid #dbe6f5;
+  background: linear-gradient(165deg, #fbfdff, #f4f8ff);
+}
+
+.tone-workorder {
+  border-color: #c9defa;
+  background: linear-gradient(160deg, #edf4ff, #f8fbff);
+}
+
+.tone-feedback {
+  border-color: #d4e5ff;
+  background: linear-gradient(160deg, #eff6ff, #f8fbff);
+}
+
+.tone-phone {
+  border-color: #cfe5dc;
+  background: linear-gradient(160deg, #eef8f3, #f8fcfa);
+}
+
+.tile-title {
+  display: block;
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #1d3158;
+}
+
+.tile-desc {
+  margin-top: 8rpx;
+  display: block;
+  color: #60728e;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.notice-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  align-items: center;
+  padding: 16rpx 0;
+  border-top: 1rpx solid #e7edf6;
+}
+
+.notice-item:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.notice-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.notice-title {
+  display: block;
+  font-size: 28rpx;
+  color: #1e3258;
+  margin-bottom: 6rpx;
+}
+
+.notice-meta {
+  display: block;
+  font-size: 23rpx;
+  color: #72829b;
+  line-height: 1.4;
+}
+
+.badge {
+  min-width: 44rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  text-align: center;
+  background: #1f66d4;
+  color: #ffffff;
+  font-size: 23rpx;
+  font-weight: 600;
+}

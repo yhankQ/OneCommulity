@@ -1,0 +1,33 @@
+@import "../../styles/redesign.wxss";
+
+.picker,
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fbfdff;
+  border: 1rpx solid #dde6f3;
+  border-radius: 14rpx;
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.picker {
+  min-height: 84rpx;
+  display: flex;
+  align-items: center;
+}
+
+.textarea {
+  min-height: 160rpx;
+}
+
+.time-row {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.half {
+  margin-bottom: 0;
+}
+

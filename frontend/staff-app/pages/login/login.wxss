@@ -1,0 +1,77 @@
+@import "../../styles/redesign.wxss";
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(20rpx + env(safe-area-inset-top));
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.login-shell {
+  width: 100%;
+  max-width: 690rpx;
+  margin: 0 auto;
+  display: grid;
+  gap: 18rpx;
+}
+
+.brand-block {
+  text-align: center;
+  padding: 8rpx 12rpx;
+}
+
+.brand-title {
+  display: block;
+  font-size: 46rpx;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #1a3f88;
+}
+
+.brand-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  color: #6f7f95;
+  font-size: 24rpx;
+}
+
+.login-card {
+  display: grid;
+  gap: 14rpx;
+  padding: 30rpx;
+}
+
+.title-wrap {
+  display: grid;
+  gap: 8rpx;
+  margin-bottom: 2rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #1b3158;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  line-height: 1.5;
+  color: #73839b;
+}
+
+.input {
+  min-height: 84rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid #dce6f4;
+  background: #fbfdff;
+  padding: 18rpx 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.login-btn {
+  margin-top: 10rpx;
+}

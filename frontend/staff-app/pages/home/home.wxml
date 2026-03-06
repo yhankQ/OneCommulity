@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="card hero-card">
+    <view class="hero-head">
+      <text class="hero-title">{{greeting}}，{{profile.name || '同事'}}</text>
+      <text class="hero-role">{{roleText}}</text>
+    </view>
+    <view class="hero-meta">
+      <text class="muted">今日待办 {{todoCount}} 项</text>
+      <text class="muted">手机号：{{profile.mobile || '-'}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">统计数据</view>
+    <view class="stats-grid">
+      <view class="stat-item" bindtap="goPendingOrders">
+        <text class="stat-value">{{summary.pendingCount || 0}}</text>
+        <text class="muted">待处理工单</text>
+      </view>
+      <view class="stat-item" bindtap="goInProgressOrders">
+        <text class="stat-value">{{summary.inProgressCount || 0}}</text>
+        <text class="muted">处理中工单</text>
+      </view>
+      <view class="stat-item" bindtap="goCompletedOrders">
+        <text class="stat-value">{{summary.todayClosedCount || 0}}</text>
+        <text class="muted">今日已完成</text>
+      </view>
+      <view class="stat-item" bindtap="goVehicles">
+        <text class="stat-value">{{openAlertCount}}</text>
+        <text class="muted">车辆告警</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">快捷入口</view>
+    <view class="quick-grid">
+      <view class="quick-item" bindtap="goWorkOrders">工单处理</view>
+      <view class="quick-item" bindtap="goVehicles">车辆审核</view>
+      <view class="quick-item" bindtap="goInspection">巡检签到</view>
+      <view class="quick-item" bindtap="goLeave">请假申请</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-head">
+      <view class="section-title">公告通知</view>
+      <text class="card-link" bindtap="goNoticeList">查看全部</text>
+    </view>
+    <block wx:if="{{notices.length}}">
+      <block wx:for="{{notices}}" wx:key="id">
+        <view class="notice-item" data-id="{{item.id}}" bindtap="goNoticeDetail">
+          <text class="notice-title">{{item.title}}</text>
+          <text class="muted">{{item.displayTime || '-'}}</text>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">暂无公告</view>
+  </view>
+</view>

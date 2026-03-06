@@ -1,0 +1,44 @@
+@import "../../styles/redesign.wxss";
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.meta-row {
+  margin-top: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.level {
+  background: #edf7e7;
+  color: #234a8b;
+  border-radius: 999rpx;
+  padding: 6rpx 14rpx;
+  font-size: 22rpx;
+}
+
+.time {
+  color: #8090a6;
+  font-size: 22rpx;
+}
+
+.summary {
+  margin-top: 18rpx;
+  padding: 18rpx;
+  border-radius: 14rpx;
+  background: #f5faf2;
+  color: #5f7395;
+  font-size: 26rpx;
+}
+
+.content {
+  margin-top: 20rpx;
+  color: #263926;
+  font-size: 28rpx;
+  line-height: 1.75;
+}
+

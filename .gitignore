@@ -1,0 +1,4 @@
+/target/
+/node_modules/
+/frontend/admin-web/dist/
+/frontend/admin-web/node_modules/

@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="card" wx:if="{{detail.title || detail.contentRich}}">
+    <view class="section-title">{{detail.title}}</view>
+    <text class="muted">{{detail.displayTime || '-'}}</text>
+    <rich-text nodes="{{detail.contentRich || ''}}"></rich-text>
+  </view>
+</view>

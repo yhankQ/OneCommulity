@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="card hero submit-hero">
+    <text class="hero-title">提交报修工单</text>
+    <text class="hero-subtitle">清晰填写位置、问题描述与现场图片，可提升受理效率。</text>
+  </view>
+
+  <view class="card form-card">
+    <view class="field-row">
+      <text class="field-label">工单类型</text>
+      <picker mode="selector" range="{{categoryOptions}}" range-key="label" bindchange="onCategoryChange">
+        <view class="picker-value">{{categoryOptions[categoryIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field-row">
+      <text class="field-label">报修位置</text>
+      <input class="input field-input" placeholder="例如：3栋2单元门口" bindinput="onLocationInput" value="{{locationText}}" />
+    </view>
+
+    <view class="field-row">
+      <view class="field-label-row">
+        <text class="field-label">问题描述</text>
+        <text class="field-hint">至少 10 个字</text>
+      </view>
+      <textarea class="textarea field-textarea" maxlength="500" placeholder="请详细描述问题现象、出现时间、影响范围" bindinput="onContentInput" value="{{contentText}}" />
+    </view>
+
+    <view class="field-row">
+      <view class="field-label-row">
+        <text class="field-label">现场图片</text>
+        <text class="field-hint">最多 3 张</text>
+      </view>
+
+      <view class="image-grid">
+        <block wx:for="{{images}}" wx:key="tempFilePath">
+          <view class="image-item">
+            <image class="image-preview" mode="aspectFill" src="{{item.tempFilePath}}" data-index="{{index}}" bindtap="previewImage" />
+            <view class="image-remove" data-index="{{index}}" bindtap="removeImage">×</view>
+          </view>
+        </block>
+        <view class="image-add" bindtap="chooseImages" wx:if="{{images.length < 3}}">
+          <text class="plus">+</text>
+          <text class="add-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <button class="primary-btn submit-btn" loading="{{submitting}}" bindtap="submit">提交工单</button>
+</view>

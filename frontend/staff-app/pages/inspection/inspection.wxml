@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">今日巡检任务</view>
+    <text class="muted task-source">任务来源：管理端排班安排</text>
+    <block wx:if="{{tasks.length}}">
+      <block wx:for="{{tasks}}" wx:key="id">
+        <view class="task-item">
+          <text>{{item.scheduleDate}} {{item.shiftName}}</text>
+          <text class="muted">状态：{{item.statusText}}</text>
+          <text class="muted" wx:if="{{item.noteText}}">备注：{{item.noteText}}</text>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">今日暂无巡检排班，请在管理端新增排班安排</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">考勤打卡</view>
+    <view class="action-row">
+      <button class="primary-btn" bindtap="checkIn">上班签到</button>
+      <button class="ghost-btn" bindtap="checkOut">下班签退</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">异常上报</view>
+    <textarea class="textarea" placeholder="发现问题可快速上报为工单处理记录" value="{{abnormalText}}" bindinput="onAbnormalInput" />
+    <button class="ghost-btn" bindtap="uploadAbnormalPhoto">上传异常图片</button>
+    <view wx:if="{{abnormalImages.length}}" class="muted">已上传 {{abnormalImages.length}} 张图片</view>
+    <view class="image-list" wx:if="{{abnormalImages.length}}">
+      <block wx:for="{{abnormalImages}}" wx:key="*this">
+        <image class="image-item" src="{{item}}" mode="aspectFill" />
+      </block>
+    </view>
+    <button class="primary-btn" bindtap="reportAbnormal">提交上报</button>
+  </view>
+</view>

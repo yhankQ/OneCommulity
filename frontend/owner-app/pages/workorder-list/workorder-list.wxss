@@ -1,0 +1,271 @@
+@import "../../styles/redesign.wxss";
+
+.container {
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+}
+
+.tab-wrap {
+  display: flex;
+  padding: 10rpx;
+  gap: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  line-height: 64rpx;
+  border-radius: 999rpx;
+  color: #6d7b90;
+  background: #f6f9fe;
+  border: 1rpx solid #d9e3f1;
+  font-size: 25rpx;
+}
+
+.tab-active {
+  background: linear-gradient(135deg, #1677ff, #0f5fd7);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.list-wrap {
+  padding-top: 18rpx;
+}
+
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+  gap: 16rpx;
+}
+
+.head-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.head-tip {
+  font-size: 22rpx;
+  color: #6d7b90;
+}
+
+.create {
+  color: #1677ff;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.eval-filter {
+  display: flex;
+  gap: 10rpx;
+  margin: 10rpx 0 12rpx;
+  flex-wrap: wrap;
+}
+
+.eval-pill {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: #4b5f80;
+  background: #f6f9fe;
+  border: 1rpx solid #d9e3f1;
+}
+
+.eval-pill-active {
+  color: #fff;
+  background: linear-gradient(135deg, #1677ff, #0f5fd7);
+  border-color: transparent;
+}
+
+.order-card {
+  border: 1rpx solid #e3e9f4;
+  border-radius: 18rpx;
+  background: linear-gradient(165deg, #ffffff, #fbfdff);
+  box-shadow: 0 8rpx 20rpx rgba(15, 23, 42, 0.06);
+  padding: 16rpx;
+  margin-bottom: 14rpx;
+}
+
+.order-main {
+  display: flex;
+  gap: 14rpx;
+}
+
+.thumb-wrap {
+  position: relative;
+  width: 150rpx;
+  min-width: 150rpx;
+  height: 150rpx;
+}
+
+.thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+  background: #eef3fb;
+}
+
+.thumb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #90a0b8;
+  font-size: 22rpx;
+}
+
+.thumb-badge {
+  position: absolute;
+  right: 6rpx;
+  bottom: 6rpx;
+  padding: 3rpx 10rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  color: #fff;
+  background: rgba(15, 52, 110, 0.7);
+}
+
+.order-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.code {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #182a4f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status {
+  font-size: 22rpx;
+  color: #1f5bb6;
+  background: #edf4ff;
+  border: 1rpx solid #d7e2f2;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+.eval-line {
+  margin-bottom: 10rpx;
+}
+
+.eval-card {
+  border-radius: 12rpx;
+  padding: 10rpx 12rpx;
+  border: 1rpx solid transparent;
+}
+
+.eval-card-done {
+  border-color: #f2e4bf;
+  background: linear-gradient(180deg, #fffaf0, #fff5df);
+}
+
+.eval-card-todo {
+  border-color: #e3edf8;
+  background: linear-gradient(180deg, #f7faff, #eef4fe);
+}
+
+.eval-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6rpx;
+}
+
+.eval-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+}
+
+.eval-tag.done {
+  color: #8c5f00;
+  background: #ffe8b3;
+}
+
+.eval-tag.todo {
+  color: #1f5bb6;
+  background: #dfeeff;
+}
+
+.eval-time {
+  font-size: 20rpx;
+  color: #7d8fa8;
+}
+
+.star-row {
+  display: flex;
+  align-items: center;
+  gap: 2rpx;
+}
+
+.star {
+  color: #d1d9e6;
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.star.on {
+  color: #f5b016;
+}
+
+.star-score {
+  margin-left: 8rpx;
+  font-size: 21rpx;
+  color: #6b5120;
+}
+
+.eval-comment {
+  margin-top: 6rpx;
+  display: block;
+  color: #5d4d2e;
+  font-size: 22rpx;
+  line-height: 1.4;
+  max-height: 62rpx;
+  overflow: hidden;
+}
+
+.eval-tip {
+  margin-left: 8rpx;
+  font-size: 22rpx;
+  color: #5070a2;
+}
+
+.content {
+  display: block;
+  font-size: 26rpx;
+  color: #324a73;
+  line-height: 1.45;
+  max-height: 76rpx;
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+
+.meta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.meta {
+  display: block;
+  font-size: 22rpx;
+  color: #6d7b90;
+}

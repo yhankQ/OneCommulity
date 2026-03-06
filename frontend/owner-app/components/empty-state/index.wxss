@@ -1,0 +1,21 @@
+.empty-wrap {
+  padding: 56rpx 26rpx;
+  text-align: center;
+  color: #6f8478;
+  background: linear-gradient(160deg, #f9fcf8, #f3f8f3);
+  border: 1rpx dashed #d2e1d5;
+  border-radius: 20rpx;
+}
+
+.empty-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #214b36;
+  margin-bottom: 10rpx;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  line-height: 1.6;
+}

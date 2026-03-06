@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">待审核车辆</view>
+    <view wx:if="{{!canAudit}}" class="muted">当前账号无审核权限，仅超管可审核。</view>
+
+    <block wx:if="{{vehicles.length}}">
+      <block wx:for="{{vehicles}}" wx:key="id">
+        <view class="vehicle-item">
+          <view class="head">
+            <text class="plate">{{item.plateNo}}</text>
+            <text class="tag pending">待审核</text>
+          </view>
+          <text class="muted">业主ID：{{item.ownerId}} | 房号：{{item.houseNo || '-'}}</text>
+          <view class="actions" wx:if="{{canAudit}}">
+            <button class="mini-btn" size="mini" data-id="{{item.id}}" bindtap="approve">通过</button>
+            <button class="mini-btn danger" size="mini" data-id="{{item.id}}" bindtap="reject">驳回</button>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">暂无待审核车辆</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">未处理告警</view>
+    <block wx:if="{{alerts.length}}">
+      <block wx:for="{{alerts}}" wx:key="id">
+        <view class="alert-item">
+          <text>{{item.alertType}} - {{item.plateNo}}</text>
+          <button class="mini-btn" size="mini" data-id="{{item.id}}" bindtap="resolveAlert">处理完成</button>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="muted">暂无告警</view>
+  </view>
+</view>

@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="hero card">
+    <text class="hero-title">欢迎使用 OneCommunity</text>
+    <text class="hero-subtitle">一键报修、公告直达、进度透明</text>
+    <button class="primary-btn hero-btn" bindtap="goSubmit">我要报修</button>
+  </view>
+
+  <view class="quick-grid">
+    <view class="quick-item card" bindtap="goSubmit">
+      <text class="quick-title">提交工单</text>
+      <text class="muted">报修/投诉/咨询</text>
+    </view>
+    <view class="quick-item card" bindtap="goOrders">
+      <text class="quick-title">我的工单</text>
+      <text class="muted">实时跟踪处理进度</text>
+    </view>
+    <view class="quick-item card" bindtap="goFeedback">
+      <text class="quick-title">投诉建议</text>
+      <text class="muted">投诉/建议/举报/表扬</text>
+    </view>
+  </view>
+
+  <view class="card section">
+    <view class="section-head">
+      <text class="section-title">最新公告</text>
+      <text class="more" bindtap="goNotices">查看全部</text>
+    </view>
+    <block wx:if="{{notices.length}}">
+      <block wx:for="{{notices}}" wx:key="id">
+        <view class="notice-item" data-id="{{item.id}}" bindtap="goNoticeDetail">
+          <view class="notice-line">
+            <text class="notice-title">{{item.title}}</text>
+            <text class="notice-time">{{item.publishTime}}</text>
+          </view>
+          <text class="muted">{{item.summary}}</text>
+        </view>
+      </block>
+    </block>
+    <empty-state wx:else title="暂无公告" description="后续公告会在这里显示" />
+  </view>
+</view>

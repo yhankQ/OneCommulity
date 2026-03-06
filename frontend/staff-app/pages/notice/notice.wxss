@@ -1,0 +1,5 @@
+@import "../../styles/redesign.wxss";
+
+.notice-item { border-top:1rpx solid #e8edf5; padding:14rpx 0; }
+.title { display:block; font-size: 30rpx; font-weight: 600; margin-bottom: 6rpx; }
+

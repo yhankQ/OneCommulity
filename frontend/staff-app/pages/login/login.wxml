@@ -1,0 +1,19 @@
+<view class="container login-page">
+  <view class="login-shell">
+    <view class="brand-block">
+      <text class="brand-title">OneCommunity</text>
+      <text class="brand-subtitle">员工工作台</text>
+    </view>
+
+    <view class="card login-card">
+      <view class="title-wrap">
+        <text class="title">员工登录</text>
+        <text class="subtitle">登录后可处理工单、查看公告与消息通知</text>
+      </view>
+
+      <input class="input" placeholder="请输入手机号" type="number" maxlength="11" value="{{mobile}}" bindinput="onMobileChange" />
+      <input class="input" placeholder="请输入密码" password="{{true}}" value="{{password}}" bindinput="onPasswordChange" />
+      <button class="primary-btn login-btn" bindtap="onLogin" loading="{{loading}}">登录</button>
+    </view>
+  </view>
+</view>

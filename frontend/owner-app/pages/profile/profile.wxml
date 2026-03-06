@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="card profile-card hero">
+    <view class="avatar">{{profile.name ? profile.name.slice(0, 1) : '?'}}</view>
+    <view class="profile-main">
+      <text class="name">{{profile.name}}</text>
+      <text class="subline">{{profile.building || '未绑定楼栋'}}</text>
+      <text class="subline">{{profile.phone || '-'}}</text>
+    </view>
+  </view>
+
+  <view class="card building-summary" wx:if="{{hasBoundBuilding && !showBuildingEditor}}">
+    <view class="section-title">个人信息</view>
+    <view class="summary-row">
+      <text class="summary-label">当前楼栋</text>
+      <text class="summary-value">{{profile.building}}</text>
+    </view>
+    <button class="secondary-btn" bindtap="onEditBuilding">修改个人信息的楼栋</button>
+  </view>
+
+  <view class="card building-card" wx:if="{{!hasBoundBuilding || showBuildingEditor}}">
+    <view class="section-title">楼栋绑定</view>
+    <text class="section-tip">请维护你当前的楼栋、单元和房号，便于工单与通知精准触达。</text>
+
+    <view class="field-row">
+      <text class="field-label">楼栋</text>
+      <picker mode="selector" range="{{buildingOptions}}" value="{{buildingIndex}}" bindchange="onBuildingChange">
+        <view class="picker-value">{{buildingOptions[buildingIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field-row">
+      <text class="field-label">单元</text>
+      <picker mode="selector" range="{{unitOptions}}" value="{{unitIndex}}" bindchange="onUnitChange">
+        <view class="picker-value">{{unitOptions[unitIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field-row">
+      <text class="field-label">房号</text>
+      <input class="input room-input" placeholder="例如 1802" value="{{roomNo}}" bindinput="onRoomInput" />
+    </view>
+
+    <view class="preview-line">
+      <text class="preview-label">预览：</text>
+      <text class="preview-value">{{buildingOptions[buildingIndex]}}-{{unitOptions[unitIndex]}}-{{roomNo || '房号'}}</text>
+    </view>
+
+    <view class="editor-actions">
+      <block wx:if="{{isLoggedIn}}">
+        <button class="primary-btn" loading="{{saving}}" bindtap="saveBuilding">保存楼栋信息</button>
+        <button wx:if="{{hasBoundBuilding}}" class="ghost-btn" bindtap="onCancelEditBuilding">取消修改</button>
+      </block>
+      <button wx:else class="primary-btn" bindtap="goLogin">去登录</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">常用服务</view>
+    <block wx:for="{{links}}" wx:key="title">
+      <view class="link-item" data-path="{{item.path}}" bindtap="onLinkTap">
+        <view class="link-main">
+          <text class="link-title">{{item.title}}</text>
+          <text class="muted">{{item.subtitle}}</text>
+        </view>
+        <text class="arrow">></text>
+      </view>
+    </block>
+  </view>
+
+  <view class="card action-card" wx:if="{{isLoggedIn}}">
+    <button class="ghost-btn" bindtap="logout">退出登录</button>
+    <button class="danger-btn" loading="{{canceling}}" bindtap="onCancelAccount">注销账号</button>
+  </view>
+</view>

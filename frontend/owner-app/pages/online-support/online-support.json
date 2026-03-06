@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "\u5728\u7ebf\u5ba2\u670d",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "empty-state": "/components/empty-state/index"
+  }
+}

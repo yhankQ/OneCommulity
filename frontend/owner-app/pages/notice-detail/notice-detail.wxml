@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="card" wx:if="{{!loading && detail}}">
+    <view class="title">{{detail.title}}</view>
+    <view class="meta-row">
+      <text class="level">{{detail.level}}</text>
+      <text class="time">状态：{{detail.statusText}}</text>
+      <text class="time">{{detail.publishTime}}</text>
+    </view>
+    <view class="summary">{{detail.summary}}</view>
+    <rich-text class="content" nodes="{{detail.contentRich}}"></rich-text>
+  </view>
+
+  <view class="card" wx:elif="{{loading}}">
+    <text class="muted">加载中...</text>
+  </view>
+
+  <view class="card" wx:else>
+    <empty-state title="公告不存在" description="请返回列表重新选择" />
+  </view>
+</view>

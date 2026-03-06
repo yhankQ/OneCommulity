@@ -1,0 +1,131 @@
+@import "../../styles/redesign.wxss";
+
+.submit-hero {
+  margin-bottom: 18rpx;
+}
+
+.hero-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.form-card {
+  display: grid;
+  gap: 16rpx;
+}
+
+.field-row {
+  display: grid;
+  gap: 10rpx;
+}
+
+.field-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-label {
+  color: #556a8a;
+  font-size: 25rpx;
+}
+
+.field-hint {
+  color: #8a98ad;
+  font-size: 22rpx;
+}
+
+.picker-value,
+.field-input,
+.field-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 16rpx;
+  border: 1rpx solid #dce6f4;
+  background: #fbfdff;
+  color: #1e2f4d;
+  padding: 18rpx 20rpx;
+  font-size: 28rpx;
+}
+
+.field-input {
+  min-height: 88rpx;
+  line-height: 52rpx;
+}
+
+.field-textarea {
+  min-height: 210rpx;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12rpx;
+}
+
+.image-item {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  border-radius: 16rpx;
+  overflow: hidden;
+  border: 1rpx solid #dbe6f5;
+  background: #f6f9ff;
+}
+
+.image-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.image-remove {
+  position: absolute;
+  right: 8rpx;
+  top: 8rpx;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 34rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: rgba(16, 28, 50, 0.62);
+  color: #fff;
+  font-size: 24rpx;
+}
+
+.image-add {
+  min-height: 180rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  border: 1rpx dashed #cfdcf0;
+  color: #6780a6;
+  background: #f8fbff;
+}
+
+.plus {
+  font-size: 42rpx;
+  line-height: 1;
+}
+
+.add-text {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+}
+
+.submit-btn {
+  margin-top: 20rpx;
+}

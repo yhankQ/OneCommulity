@@ -1,0 +1,72 @@
+<view class="container">
+  <view class="tab-wrap card">
+    <block wx:for="{{tabs}}" wx:key="value">
+      <view class="tab {{index === activeTab ? 'tab-active' : ''}}" data-index="{{index}}" bindtap="onTabChange">
+        {{item.label}}
+      </view>
+    </block>
+  </view>
+
+  <view class="card list-wrap">
+    <view class="list-head">
+      <view class="head-main">
+        <text class="section-title">我的工单</text>
+        <text class="head-tip">{{currentStatusLabel}} · {{filteredOrders.length}} 条</text>
+      </view>
+      <text class="create" bindtap="goSubmit">+ 新建工单</text>
+    </view>
+
+    <view class="eval-filter">
+      <text class="eval-pill {{evalFilter === 'ALL' ? 'eval-pill-active' : ''}}" data-value="ALL" bindtap="onEvalFilterChange">全部评价</text>
+      <text class="eval-pill {{evalFilter === 'EVALUATED' ? 'eval-pill-active' : ''}}" data-value="EVALUATED" bindtap="onEvalFilterChange">已评价</text>
+      <text class="eval-pill {{evalFilter === 'UNEVALUATED' ? 'eval-pill-active' : ''}}" data-value="UNEVALUATED" bindtap="onEvalFilterChange">待评价</text>
+    </view>
+
+    <block wx:if="{{filteredOrders.length}}">
+      <block wx:for="{{filteredOrders}}" wx:key="id">
+        <view class="order-card" data-id="{{item.id}}" bindtap="goDetail">
+          <view class="order-main">
+            <view class="thumb-wrap">
+              <image wx:if="{{item.coverImage}}" class="thumb" mode="aspectFill" src="{{item.coverImage}}" />
+              <view wx:else class="thumb thumb-placeholder">无图</view>
+              <view wx:if="{{item.attachmentCount > 0}}" class="thumb-badge">附件 {{item.attachmentCount}}</view>
+            </view>
+
+            <view class="order-body">
+              <view class="order-line">
+                <text class="code">{{item.code || ('#' + item.id)}}</text>
+                <text class="status">{{item.statusText}}</text>
+              </view>
+              <view class="eval-line">
+                <view wx:if="{{item.evaluationSummary}}" class="eval-card eval-card-done">
+                  <view class="eval-card-head">
+                    <text class="eval-tag done">已评价</text>
+                    <text class="eval-time">{{item.evaluationSummary.evaluatedAt ? item.evaluationSummary.evaluatedAt.slice(0, 19).replace('T', ' ') : ''}}</text>
+                  </view>
+                  <view class="star-row">
+                    <block wx:for="{{starArray}}" wx:key="*this" wx:for-item="star">
+                      <text class="star {{star <= (item.evaluationSummary.star || 0) ? 'on' : ''}}">★</text>
+                    </block>
+                    <text class="star-score">{{item.evaluationSummary.star || 0}} 星</text>
+                  </view>
+                  <text wx:if="{{item.evaluationSummary.commentText}}" class="eval-comment">{{item.evaluationSummary.commentText}}</text>
+                </view>
+                <view wx:else class="eval-card eval-card-todo">
+                  <text class="eval-tag todo">待评价</text>
+                  <text class="eval-tip">工单完成后可评分并填写反馈</text>
+                </view>
+              </view>
+              <text class="content">{{item.contentText || '-'}}</text>
+              <view class="meta-box">
+                <text class="meta">类型：{{item.categoryText || '-'}}</text>
+                <text class="meta">时间：{{item.createdAt || '-'}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <empty-state wx:else title="暂无工单" description="点击右上角创建第一条工单" />
+  </view>
+</view>

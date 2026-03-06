@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">提交请假</view>
+
+    <picker mode="selector" range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="picker">请假类型：{{typeOptions[typeIndex].label}}</view>
+    </picker>
+
+    <view class="time-row">
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view class="picker half">开始日期：{{startDate}}</view>
+      </picker>
+      <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+        <view class="picker half">开始时间：{{startTime}}</view>
+      </picker>
+    </view>
+
+    <view class="time-row">
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <view class="picker half">结束日期：{{endDate}}</view>
+      </picker>
+      <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+        <view class="picker half">结束时间：{{endTime}}</view>
+      </picker>
+    </view>
+
+    <textarea class="textarea" placeholder="请假原因" value="{{reasonText}}" bindinput="onReasonInput" />
+    <button class="primary-btn" bindtap="submit">提交申请</button>
+  </view>
+</view>

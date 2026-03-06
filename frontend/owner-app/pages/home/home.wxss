@@ -1,0 +1,78 @@
+@import "../../styles/redesign.wxss";
+
+.hero {
+  background: linear-gradient(145deg, #2158b0, #1a2e54);
+  color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.hero-title {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.hero-btn {
+  margin-top: 24rpx;
+  background: #ffffff;
+  color: #1f4d9a;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.quick-item {
+  min-height: 150rpx;
+}
+
+.quick-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.more {
+  font-size: 24rpx;
+  color: #2c66c7;
+}
+
+.notice-item {
+  padding: 18rpx 0;
+  border-top: 1rpx solid #e8edf5;
+}
+
+.notice-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.notice-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.notice-time {
+  font-size: 22rpx;
+  color: #8090a6;
+}
+

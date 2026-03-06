@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/workorder-list/workorder-list",
+    "pages/workorder-detail/workorder-detail",
+    "pages/vehicle-review/vehicle-review",
+    "pages/inspection/inspection",
+    "pages/notice/notice",
+    "pages/notice-detail/notice-detail",
+    "pages/profile/profile",
+    "pages/leave-apply/leave-apply",
+    "pages/change-password/change-password"
+  ],
+  "window": {
+    "navigationBarTitleText": "OneCommunity\u5458\u5de5\u7aef",
+    "navigationBarBackgroundColor": "#f4f8ff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f9fe",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#6d7b90",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "\u5de5\u4f5c\u53f0" },
+      { "pagePath": "pages/workorder-list/workorder-list", "text": "\u5de5\u5355" },
+      { "pagePath": "pages/vehicle-review/vehicle-review", "text": "\u8f66\u8f86" },
+      { "pagePath": "pages/profile/profile", "text": "\u6211\u7684" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card toolbar hero">
+    <text class="board-title">投诉与建议</text>
+    <text class="board-subtitle">提交后可在此跟踪处理进度、回复内容与关闭结果。</text>
+
+    <view class="tabs">
+      <block wx:for="{{tabs}}" wx:key="value">
+        <view class="tab {{status===item.value?'active':''}}" data-status="{{item.value}}" bindtap="onSwitchTab">{{item.label}}</view>
+      </block>
+    </view>
+
+    <button class="primary-btn create-btn" bindtap="onCreate">新建投诉/建议</button>
+  </view>
+
+  <view class="card list-card">
+    <block wx:if="{{list.length}}">
+      <block wx:for="{{list}}" wx:key="id">
+        <view class="item" data-id="{{item.id}}" bindtap="onOpenDetail">
+          <view class="line top-line">
+            <text class="title">{{item.title}}</text>
+            <text class="status">{{item.statusText}}</text>
+          </view>
+          <text class="meta">单号：{{item.feedbackNo}}</text>
+          <text class="meta">类型：{{item.typeText}} · 紧急程度：{{item.urgencyText}}</text>
+          <text class="meta time">{{item.createdAt}}</text>
+        </view>
+      </block>
+    </block>
+    <empty-state wx:else title="暂无记录" description="你提交的投诉与建议会在这里展示" />
+  </view>
+</view>

@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">社区公告</view>
+    <block wx:if="{{notices.length}}">
+      <block wx:for="{{notices}}" wx:key="id">
+        <view class="notice-item" data-id="{{item.id}}" bindtap="goDetail">
+          <view class="title-line">
+            <text class="title">{{item.title}}</text>
+            <text class="level">{{item.level}}</text>
+          </view>
+          <view class="title-line">
+            <text class="summary">状态：{{item.statusText}}</text>
+          </view>
+          <text class="summary">{{item.summary}}</text>
+          <text class="time">{{item.publishTime}}</text>
+        </view>
+      </block>
+    </block>
+    <empty-state wx:else title="暂无公告" description="请稍后刷新" />
+  </view>
+</view>

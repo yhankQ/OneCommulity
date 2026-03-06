@@ -1,0 +1,63 @@
+<view class="container">
+  <view class="tab-wrap card">
+    <block wx:for="{{tabs}}" wx:key="value">
+      <view class="tab {{index === activeTab ? 'tab-active' : ''}}" data-index="{{index}}" bindtap="changeStatus">
+        {{item.label}}
+      </view>
+    </block>
+  </view>
+
+  <view class="card list-wrap">
+    <view class="list-head">
+      <view class="head-main">
+        <text class="section-title">我的工单</text>
+        <text class="head-tip">{{currentStatusLabel}} · {{orders.length}} 条</text>
+      </view>
+    </view>
+
+    <block wx:if="{{orders.length}}">
+      <block wx:for="{{orders}}" wx:key="id">
+        <view class="order-card" data-id="{{item.id}}" bindtap="goDetail">
+          <view class="order-main">
+            <view class="thumb-wrap">
+              <image wx:if="{{item.coverImage}}" class="thumb" mode="aspectFill" src="{{item.coverImage}}" />
+              <view wx:else class="thumb thumb-placeholder">无图</view>
+              <view wx:if="{{item.attachmentCount > 0}}" class="thumb-badge">附件 {{item.attachmentCount}}</view>
+            </view>
+
+            <view class="order-body">
+              <view class="order-line">
+                <text class="code">{{item.code || ('#' + item.id)}}</text>
+                <text class="status">{{item.statusText || item.status}}</text>
+              </view>
+              <text class="content">{{item.contentText || '-'}}</text>
+              <view class="meta-box">
+                <text class="meta">类型：{{item.categoryText || '-'}}</text>
+                <text class="meta">位置：{{item.locationText || '-'}}</text>
+                <text class="meta">时间：{{item.createdAt || '-'}}</text>
+              </view>
+              <view class="eval-box" wx:if="{{item.status==='COMPLETED' || item.status==='CLOSED'}}">
+                <view class="eval-head">
+                  <text class="eval-title">业主评价</text>
+                  <text class="eval-star" wx:if="{{item.evaluationSummary && item.evaluationSummary.star}}">评分 {{item.evaluationSummary.star}} 分</text>
+                  <text class="eval-wait" wx:else>暂未评价</text>
+                </view>
+                <view class="eval-tags" wx:if="{{item.evaluationSummary && item.evaluationSummary.tagNames && item.evaluationSummary.tagNames.length}}">
+                  <text class="eval-tag" wx:for="{{item.evaluationSummary.tagNames}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+                </view>
+                <text class="eval-comment" wx:if="{{item.evaluationSummary && item.evaluationSummary.commentText}}">{{item.evaluationSummary.commentText}}</text>
+                <text class="eval-time" wx:if="{{item.evaluationSummary && item.evaluationSummary.evaluatedAt}}">评价时间：{{item.evaluationSummary.evaluatedAt}}</text>
+              </view>
+              <view class="order-actions" catchtap="noop">
+                <button wx:if="{{item.status==='PENDING'}}" class="mini-btn" size="mini" data-id="{{item.id}}" bindtap="claim">接单处理</button>
+                <button wx:else class="mini-btn ghost-lite" size="mini" data-id="{{item.id}}" bindtap="goDetail">查看详情</button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <empty-state wx:else title="暂无工单" description="当前筛选下没有工单记录" />
+  </view>
+</view>

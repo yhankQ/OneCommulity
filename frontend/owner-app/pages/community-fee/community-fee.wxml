@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="card summary-card">
+    <view class="summary-item">
+      <text class="summary-value">{{summary.total}}</text>
+      <text class="muted">账单总数</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-value warn">{{summary.unpaidCount}}</text>
+      <text class="muted">待缴笔数</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-value">¥{{summary.unpaidAmount}}</text>
+      <text class="muted">待缴金额</text>
+    </view>
+  </view>
+
+  <view class="card tabs-card">
+    <block wx:for="{{statusOptions}}" wx:key="value">
+      <view class="tab {{activeStatus === item.value ? 'active' : ''}}" data-status="{{item.value}}" bindtap="onSwitchStatus">{{item.label}}</view>
+    </block>
+  </view>
+
+  <view class="card list-card">
+    <view class="section-title">缴费账单</view>
+    <block wx:if="{{visibleOrders.length}}">
+      <block wx:for="{{visibleOrders}}" wx:key="id">
+        <view class="order-item">
+          <view class="order-head">
+            <text class="order-no">{{item.orderNo}}</text>
+            <text class="status {{item.status === 'PAID' ? 'paid' : 'unpaid'}}">{{item.statusText}}</text>
+          </view>
+          <text class="muted">类型：{{item.orderType}}</text>
+          <text class="muted">金额：¥{{item.amountText}}</text>
+          <text class="muted">截止：{{item.dueAtText}}</text>
+          <text wx:if="{{item.paidAtText !== '-'}}" class="muted">支付：{{item.paidAtText}}</text>
+          <text wx:if="{{item.remark}}" class="muted">备注：{{item.remark}}</text>
+          <button wx:if="{{item.status !== 'PAID'}}" class="mini-btn" size="mini" loading="{{payingId === item.id}}" data-id="{{item.id}}" bindtap="onPay">立即缴费</button>
+        </view>
+      </block>
+    </block>
+    <empty-state wx:else title="暂无账单" description="当前没有需要处理的缴费订单" />
+  </view>
+</view>

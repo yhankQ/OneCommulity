@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "\u6211\u7684\u5de5\u5355",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/index"
+  }
+}
